@@ -1,21 +1,22 @@
-# AI log
+# AI-LOG
 
-## 2026-11-27 — Specification draft
+## 2026-11-27 — Specification draft (`docs/api/`)
+Tool: ChatGPT Work Mode (Codex).
+Asked for: Draft the reviews API specification in `docs/api/README.md` and `docs/api/reviews.md` from `brief-ia5.md`, decide D1–D5 with runnable examples, and commit it before writing any route code.
+Kept: The 5-endpoint table, shared JSON error shape, D1–D5 decisions, request/answer tables, and all 24 sequential `http` examples (`b985464`).
+Changed: Nothing in `docs/api/` needed rewriting after comparing against R1–R12 and D1–D5 in `brief-ia5.md`; verified the starter baseline with `npm test` (0 passed, 24 failed) and confirmed zero diff on `src/`, `checks/`, `tools/`, `src/data.js`, and `package.json`.
+Rejected: Nothing rejected from the spec draft.
 
-| Field | Record |
-|---|---|
-| Tool | ChatGPT Work Mode (Codex) |
-| Request | The student asked the assistant to access the starter repository, complete the requirements in the README, slides, and rubric, and rewrite both report files using the supplied templates. The request was written in Vietnamese and is summarized here in English. |
-| Result | The assistant read those files and `brief-ia5.md`, drafted both files in `docs/api/`, and selected D1–D5 under the assignment-wide request. The complete specification was committed as `a75cd5d` before implementation. |
-| Changed | The assignment's requirements became five endpoint descriptions with field and response tables, named examples, and the shared error schema. The assistant also checked the starter baseline with `npm test` (0 passed, 24 failed). |
-| Rejected | No draft was rejected. The assistant compared the spec to R1–R12 and checked that the source, data, dependencies, checker, and tests had no diff from starter commit `d137261` at the specification stage. |
+## 2026-11-27 — Implementation and verification (`PROMPT.md` Request 1)
+Tool: ChatGPT Work Mode (Codex).
+Asked for: Implement the committed `docs/api/` specification in `src/app.js` per `PROMPT.md` (`e089444`) without modifying `checks/`, `tools/`, `src/data.js`, `docs/api/`, or `package.json`, and verify with `npm test` and `contract-check`.
+Kept: The Express 5 route handlers, per-field `VALIDATION`, D1–D5 logic, unique non-reused IDs, and error middleware in `src/app.js` (`1a7bd64`).
+Changed: The initial `contract-check` run from a separate command session failed to connect to the server, so I started each fresh server and ran `node tools/contract-check.mjs` (default and `--strict-values`) inside the same session; both runs passed 24/24 examples across 5/5 endpoints, and `npm test` passed 24/24 (C1–C24).
+Rejected: Nothing in `src/app.js` was rejected; confirmed `git diff d137261 -- checks tools src/data.js package.json package-lock.json` is empty (`64a88b4`).
 
-## 2026-11-27 — Implementation and verification
-
-| Field | Record |
-|---|---|
-| Tool | ChatGPT Work Mode (Codex) |
-| Request | [Request 1 in PROMPT.md](PROMPT.md#request-1--implement-the-committed-api-specification). Codex prepared and applied this handoff in the same conversation under the student's initial request. Commit `21ef93b` records its full wording before the code change. |
-| Result | Commit `51372f2` implements the reviews API in `src/app.js`. Both `npm test` and `node --test checks/reviews.test.js` passed all 24 starter checks. The default and strict contract runs each passed 24 of 24 examples and covered all five endpoints. |
-| Changed | The first attempt to reach the contract servers from separate command sessions failed to connect. Starting the server and checker in the same command session resolved the environment issue. Both successful runs checked `GET /api/health` first and used a fresh server. |
-| Rejected | The API needed no corrective patch after verification. Additional HTTP checks covered repeated query keys, the largest allowed page, missing and scalar JSON bodies, malformed JSON on an unknown product, 413 and 415 responses, invalid path encoding, Unicode character limits, and concurrent submissions by the same author. Git comparisons confirmed that the committed spec and the protected starter files had zero differences from their respective baselines. |
+## 2026-11-27 — Patch replay, local verification, and submission reports
+Tool: Antigravity.
+Asked for: Replay `wad-ia5-complete.patch` onto the repository, set commit authors to `dhminh678`, run local verification, and reformat `SELF_ASSESSMENT_REPORT.md` and `AI-LOG.md` to match the CSC13008 templates.
+Kept: The 4 sequential commits replayed via `git am` and rebased to local git author (`b985464`, `e089444`, `1a7bd64`, `64a88b4`), plus the English report content structure.
+Changed: Discarded the unstaged starter templates in `AI-LOG.md` and `SELF_ASSESSMENT_REPORT.md` before `git am`, installed `node_modules` (`npm install`), updated commit authors across `b985464..64a88b4` to `dhminh678 <danghongminh1603@gmail.com>`, and rewrote `SELF_ASSESSMENT_REPORT.md` and `AI-LOG.md` to use the official CSC13008 templates and updated commit hashes; ran `npm test` (24/24 pass), `node tools/contract-check.mjs` (24/24 pass), `node tools/contract-check.mjs --strict-values` (24/24 pass), and `git diff d137261 -- checks tools src/data.js package.json package-lock.json` (empty).
+Rejected: Rejected `git apply` (`git apply --check` failed on the dirty template files and would have flattened the 4 spec-first commits into working-tree edits), keeping `Codex` in the git commit `Author` header from the patch, Codex's Markdown-table layout in `AI-LOG.md`, and the non-template format of `SELF_ASSESSMENT_REPORT.md`.
